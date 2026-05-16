@@ -36,61 +36,76 @@
       min-height:100vh;
     }
     .card{
-      background:rgba(11,39,70,0.92);
-      backdrop-filter:blur(12px);
-      width:100%;max-width:520px;padding:32px;border-radius:20px;
-      box-shadow:0 25px 50px rgba(0,0,0,0.3), 0 0 1px rgba(255,255,255,0.1) inset;
-      border:1px solid rgba(255,255,255,0.1);
+      background:linear-gradient(135deg,rgba(165,0,68,0.95),rgba(0,82,159,0.95));
+      backdrop-filter:blur(20px);
+      width:100%;max-width:480px;padding:40px;border-radius:24px;
+      box-shadow:0 30px 60px rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.15);
       overflow:hidden;
     }
-    .topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;text-align:center}
-  h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-0.8px}
-  .subtitle{font-size:13px;color:var(--muted);margin-top:4px;font-weight:500}
+    .topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;text-align:center}
+  h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-1px;color:#fff}
+  .subtitle{font-size:12px;color:rgba(255,255,255,0.85);margin-top:2px;font-weight:500}
   .club-logo{
-    width:80px;height:80px;border-radius:16px;flex:0 0 80px;
+    width:76px;height:76px;border-radius:18px;flex:0 0 76px;
     display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
-    background:linear-gradient(135deg,rgba(11,39,70,0.8),rgba(8,31,59,0.8));
-    box-shadow:0 15px 35px rgba(165,0,68,0.3), 0 0 30px rgba(0,82,159,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
-    border:2px solid rgba(255,255,255,0.15);
+    background:linear-gradient(135deg,rgba(255,255,255,0.15),rgba(255,255,255,0.05));
+    box-shadow:0 12px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+    border:2px solid rgba(255,255,255,0.25);
     animation:float 3s ease-in-out infinite;
   }
   @keyframes float {
     0%, 100% { transform: translateY(0px); }
     50% { transform: translateY(-8px); }
   }
-    p.lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+  @keyframes slideIn {
+    from { opacity:0; transform:translateY(20px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow:0 12px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2); }
+    50% { box-shadow:0 15px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); }
+  }
+    p.lead{margin:0 0 20px;color:rgba(255,255,255,0.9);font-size:14px;font-weight:500;line-height:1.5;animation:slideIn 600ms ease-out 200ms both}
     form{display:grid;gap:12px}
-    label{display:block;font-size:13px;margin-bottom:6px}
+    label{display:block;font-size:13px;margin-bottom:8px;color:#fff;font-weight:600}
     input[type="number"]{
-      width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:12px;font-size:14px;
-      background:rgba(255,255,255,0.08);
-      color:var(--text);
+      width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,0.25);border-radius:12px;font-size:14px;
+      background:rgba(255,255,255,0.12);
+      color:#fff;
       transition:all 200ms ease;
+      animation:slideIn 600ms ease-out both;
     }
+    input[type="number"]:nth-of-type(1){ animation-delay:300ms; }
+    input[type="number"]:nth-of-type(2){ animation-delay:350ms; }
+    input[type="number"]::placeholder{color:rgba(255,255,255,0.6)}
     input[type="number"]:focus{
       outline:none;
-      background:rgba(255,255,255,0.12);
-      border-color:rgba(165,0,68,0.5);
-      box-shadow:0 0 12px rgba(165,0,68,0.2);
+      background:rgba(255,255,255,0.18);
+      border-color:rgba(255,255,255,0.4);
+      box-shadow:0 0 16px rgba(255,255,255,0.15);
+      transform:scale(1.02);
     }
-  .actions{display:flex;gap:8px;align-items:center;margin-top:6px}
-    button{cursor:pointer;padding:12px 16px;border-radius:12px;border:0;font-weight:600;transition:all 200ms ease}
-    button.calc{background:linear-gradient(135deg,#a50044,#c60052);color:#fff;box-shadow:0 6px 16px rgba(165,0,68,0.3)}
-    button.calc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(165,0,68,0.4)}
-    button.reset{background:rgba(255,255,255,0.15);color:var(--text);border:1px solid rgba(255,255,255,0.2)}
-    button.reset:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.3)}
-  .result{margin-top:16px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);display:flex;gap:14px;flex-direction:column;align-items:stretch;background:rgba(0,0,0,0.3)}
-    .bmi{font-size:20px;font-weight:800}
-    .cat{font-size:14px;color:var(--muted);font-weight:500}
+  .actions{display:flex;gap:12px;align-items:center;margin-top:12px;justify-content:center}
+    button{cursor:pointer;padding:12px 18px;border-radius:12px;border:0;font-weight:700;transition:all 200ms ease;font-size:14px;animation:slideIn 600ms ease-out 400ms both;display:inline-flex;align-items:center;gap:10px}
+    button.calc{background:#fff;color:#a50044;box-shadow:0 12px 30px rgba(165,0,68,0.18);padding:14px 20px}
+    button.calc:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(165,0,68,0.25)}
+    button.calc:active{transform:translateY(-2px)}
+    button.reset{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18);padding:10px 12px}
+    button.reset:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.28);transform:translateY(-2px)}
+    .icon{width:18px;height:18px;display:inline-block}
+  .result{margin-top:18px;padding:16px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);display:flex;gap:12px;flex-direction:column;align-items:stretch;background:rgba(0,0,0,0.2);animation:slideIn 400ms cubic-bezier(.34,.67,.31,1) forwards}
+    .bmi{font-size:22px;font-weight:800;color:#fff;animation:slideIn 500ms ease-out 100ms both}
+    .cat{font-size:14px;color:rgba(255,255,255,0.9);font-weight:600;animation:slideIn 500ms ease-out 150ms both}
     .under{color:#0ea5e9}
     .normal{color:var(--success)}
     .over{color:var(--warning)}
     .obese{color:var(--danger)}
-    .hint{font-size:12px;color:var(--muted);margin-top:8px}
-  .bmiTrack{height:12px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,0.1)}
-  .bmiFill{height:100%;width:0%;background:linear-gradient(90deg,#a50044,#ff6b6b);transition:width 600ms cubic-bezier(.22,.9,.31,1);border-radius:999px}
+    .hint{font-size:12px;color:rgba(255,255,255,0.75);margin-top:8px;font-weight:500}
+  .bmiTrack{height:10px;background:rgba(0,0,0,0.2);border-radius:999px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,0.15);animation:slideIn 500ms ease-out 200ms both}
+  .bmiFill{height:100%;width:0%;background:linear-gradient(90deg,#fff,#f0f0f0);transition:width 800ms cubic-bezier(.22,.9,.31,1);border-radius:999px;box-shadow:0 0 12px rgba(255,255,255,0.3)}
   .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
-    footer{margin-top:14px;font-size:12px;color:var(--muted);text-align:right}
+    footer{margin-top:16px;font-size:12px;color:rgba(255,255,255,0.7);text-align:center;font-weight:500}
     @media (max-width:420px){.card{padding:18px}}
   </style>
 </head>
@@ -104,8 +119,6 @@
       <h1 id="title">Calculadora IMC</h1>
       <div class="subtitle">FC Barcelona - Saúde do Atleta</div>
     </div>
-    <p class="lead">Informe peso e altura para calcular o Índice de Massa Corporal (IMC).</p>
-
     <form id="imcForm" novalidate>
       <div>
         <label for="peso">Peso (kg)</label>
@@ -119,8 +132,22 @@
       </div>
 
       <div class="actions">
-        <button type="submit" class="calc">Calcular</button>
-        <button type="button" class="reset" id="resetBtn">Limpar</button>
+        <button type="submit" class="calc" aria-label="Calcular IMC">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2v6" stroke="#a50044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M5 11c1.5-3 4.5-5 7-5s5.5 2 7 5" stroke="#a50044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 20h16" stroke="#a50044" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Calcular
+        </button>
+
+        <button type="button" class="reset" id="resetBtn" aria-label="Limpar campos">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 6l12 12" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Limpar
+        </button>
       </div>
     </form>
 
