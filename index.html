@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora de IMC</title>
+  <style>
+    :root{
+      --bg:#f4f7fb; --card:#fff; --accent:#4a90e2;
+      --success:#28a745; --warning:#ffb02e; --danger:#dc3545;
+      --muted:#6b7280; --text:#0f172a
+    }
+    /* Tema Barcelona (blaugrana) */
+    .theme-barca{
+      --bg: linear-gradient(180deg,#071a3a 0%, #081e44 40%);
+      --card: linear-gradient(180deg,#0b2746 0%, #081f3b 100%);
+      --accent: #a50044; /* maroon */
+      --accent-2: #00529f; /* deep blue */
+      --text: #f7f7f7;
+      --muted: #d1d5db;
+      --success:#18c964;
+      --warning:#ffcc4d;
+      --danger:#ff6b6b;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background-image:url('./assets/msn.jpg');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed;
+      display:flex;align-items:center;justify-content:center;padding:24px;
+      color:var(--text);
+      min-height:100vh;
+    }
+    .card{
+      background:rgba(11,39,70,0.92);
+      backdrop-filter:blur(12px);
+      width:100%;max-width:520px;padding:32px;border-radius:20px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.3), 0 0 1px rgba(255,255,255,0.1) inset;
+      border:1px solid rgba(255,255,255,0.1);
+      overflow:hidden;
+    }
+    .topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin-bottom:12px;text-align:center}
+  h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-0.8px}
+  .subtitle{font-size:13px;color:var(--muted);margin-top:4px;font-weight:500}
+  .club-logo{
+    width:80px;height:80px;border-radius:16px;flex:0 0 80px;
+    display:inline-flex;align-items:center;justify-content:center;overflow:hidden;
+    background:linear-gradient(135deg,rgba(11,39,70,0.8),rgba(8,31,59,0.8));
+    box-shadow:0 15px 35px rgba(165,0,68,0.3), 0 0 30px rgba(0,82,159,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+    border:2px solid rgba(255,255,255,0.15);
+    animation:float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+    p.lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+    form{display:grid;gap:12px}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input[type="number"]{
+      width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,0.15);border-radius:12px;font-size:14px;
+      background:rgba(255,255,255,0.08);
+      color:var(--text);
+      transition:all 200ms ease;
+    }
+    input[type="number"]:focus{
+      outline:none;
+      background:rgba(255,255,255,0.12);
+      border-color:rgba(165,0,68,0.5);
+      box-shadow:0 0 12px rgba(165,0,68,0.2);
+    }
+  .actions{display:flex;gap:8px;align-items:center;margin-top:6px}
+    button{cursor:pointer;padding:12px 16px;border-radius:12px;border:0;font-weight:600;transition:all 200ms ease}
+    button.calc{background:linear-gradient(135deg,#a50044,#c60052);color:#fff;box-shadow:0 6px 16px rgba(165,0,68,0.3)}
+    button.calc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(165,0,68,0.4)}
+    button.reset{background:rgba(255,255,255,0.15);color:var(--text);border:1px solid rgba(255,255,255,0.2)}
+    button.reset:hover{background:rgba(255,255,255,0.25);border-color:rgba(255,255,255,0.3)}
+  .result{margin-top:16px;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,0.1);display:flex;gap:14px;flex-direction:column;align-items:stretch;background:rgba(0,0,0,0.3)}
+    .bmi{font-size:20px;font-weight:800}
+    .cat{font-size:14px;color:var(--muted);font-weight:500}
+    .under{color:#0ea5e9}
+    .normal{color:var(--success)}
+    .over{color:var(--warning)}
+    .obese{color:var(--danger)}
+    .hint{font-size:12px;color:var(--muted);margin-top:8px}
+  .bmiTrack{height:12px;background:rgba(0,0,0,0.3);border-radius:999px;overflow:hidden;margin-top:12px;border:1px solid rgba(255,255,255,0.1)}
+  .bmiFill{height:100%;width:0%;background:linear-gradient(90deg,#a50044,#ff6b6b);transition:width 600ms cubic-bezier(.22,.9,.31,1);border-radius:999px}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+    footer{margin-top:14px;font-size:12px;color:var(--muted);text-align:right}
+    @media (max-width:420px){.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <div class="topbar">
+      <div class="club-logo">
+        <!-- Escudo Barcelona (imagem) -->
+        <img src="./assets/barcelona.png" alt="Escudo FC Barcelona" style="width:100%;height:100%;object-fit:contain">
+      </div>
+      <h1 id="title">Calculadora IMC</h1>
+      <div class="subtitle">FC Barcelona - Saúde do Atleta</div>
+    </div>
+    <p class="lead">Informe peso e altura para calcular o Índice de Massa Corporal (IMC).</p>
+
+    <form id="imcForm" novalidate>
+      <div>
+        <label for="peso">Peso (kg)</label>
+        <input id="peso" name="peso" type="number" inputmode="decimal" step="0.1" min="0" placeholder="ex.: 70.5" required>
+      </div>
+
+      <div>
+        <label for="altura">Altura (m ou cm)</label>
+        <input id="altura" name="altura" type="number" inputmode="decimal" step="0.01" min="0" placeholder="ex.: 1.75 ou 175" required>
+        <div class="hint">Você pode informar em metros (1.75) ou centímetros (175). Será detectado automaticamente.</div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="calc">Calcular</button>
+        <button type="button" class="reset" id="resetBtn">Limpar</button>
+      </div>
+    </form>
+
+    <div id="resultado" class="result" aria-live="polite" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <div class="bmi" id="bmiValue">IMC: —</div>
+          <div class="cat" id="bmiCat">Categoria: —</div>
+        </div>
+        <div id="bmiBadge" class="badge" style="background:transparent;color:var(--muted)">—</div>
+      </div>
+      <div class="bmiTrack" aria-hidden="true"><div id="bmiFill" class="bmiFill"></div></div>
+    </div>
+
+    <footer>Fórmula: IMC = peso / (altura²)</footer>
+  </main>
+
+  <script>
+    (function(){
+      const form = document.getElementById('imcForm');
+      const pesoInput = document.getElementById('peso');
+      const alturaInput = document.getElementById('altura');
+      const resultado = document.getElementById('resultado');
+      const bmiValueEl = document.getElementById('bmiValue');
+      const bmiCatEl = document.getElementById('bmiCat');
+      const resetBtn = document.getElementById('resetBtn');
+      const bmiFill = document.getElementById('bmiFill');
+      const bmiBadge = document.getElementById('bmiBadge');
+
+      function parseNumber(v){
+        if (v === null || v === undefined) return NaN;
+        const n = parseFloat(String(v).replace(',', '.'));
+        return Number.isFinite(n) ? n : NaN;
+      }
+
+      function detectHeightMeters(h){
+        if (h >= 3) return h / 100;
+        return h;
+      }
+
+      function categoryFor(bmi){
+        if (bmi < 18.5) return {text:'Abaixo do peso', cls:'under', pct:20};
+        if (bmi < 25) return {text:'Peso normal', cls:'normal', pct:45};
+        if (bmi < 30) return {text:'Sobrepeso', cls:'over', pct:65};
+        if (bmi < 35) return {text:'Obesidade grau I', cls:'obese', pct:78};
+        if (bmi < 40) return {text:'Obesidade grau II', cls:'obese', pct:90};
+        return {text:'Obesidade grau III', cls:'obese', pct:100};
+      }
+
+      function showResult(bmiRounded, cat){
+        bmiValueEl.textContent = 'IMC: ' + bmiRounded.toFixed(1);
+        bmiCatEl.textContent = 'Categoria: ' + cat.text;
+        bmiValueEl.className = 'bmi ' + (cat.cls || '');
+        bmiCatEl.className = 'cat ' + (cat.cls || '');
+        bmiBadge.textContent = cat.text;
+        bmiBadge.style.background = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+        bmiBadge.style.color = getComputedStyle(document.documentElement).getPropertyValue('--text');
+        resultado.style.display = 'flex';
+        // animar barra
+        requestAnimationFrame(() => {
+          bmiFill.style.width = Math.min(100, Math.max(3, cat.pct)) + '%';
+        });
+      }
+
+      function showError(msg){
+        bmiValueEl.textContent = '—';
+        bmiCatEl.textContent = msg;
+        bmiCatEl.className = 'cat';
+        bmiBadge.textContent = '—';
+        bmiFill.style.width = '0%';
+        resultado.style.display = 'flex';
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const peso = parseNumber(pesoInput.value);
+        let altura = parseNumber(alturaInput.value);
+
+        if (!peso || !altura || peso <= 0 || altura <= 0) {
+          showError('Informe valores válidos para peso e altura.');
+          return;
+        }
+
+        altura = detectHeightMeters(altura);
+        if (!altura || altura <= 0) { showError('Altura inválida.'); return; }
+
+        const bmi = peso / (altura * altura);
+        if (!Number.isFinite(bmi)) { showError('Erro no cálculo.'); return; }
+
+        const bmiRounded = Math.round(bmi * 10) / 10;
+        const cat = categoryFor(bmiRounded);
+        showResult(bmiRounded, cat);
+      });
+
+      resetBtn.addEventListener('click', function(){
+        form.reset();
+        resultado.style.display = 'none';
+        bmiFill.style.width = '0%';
+      });
+
+      pesoInput.addEventListener('input', () => resultado.style.display = 'none');
+      alturaInput.addEventListener('input', () => resultado.style.display = 'none');
+
+      // Tema fixo Barcelona aplicado por padrão
+      document.documentElement.classList.add('theme-barca');
+
+    })();
+  </script>
+</body>
+</html>
